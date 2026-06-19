@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ดีลพุ่ง — สินค้ามาแรงวันนี้</title>
+<meta name="description" content="รวมสินค้ามาแรง ลดราคาแรง อัปเดตทุกวัน เลือกง่าย คลิกเดียวถึงราคาดีที่สุด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800;900&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13111A;
+    --ink-2:#1C1924;
+    --paper:#F6F3EC;
+    --flame:#FF4D3D;
+    --flame-2:#FF7A45;
+    --gold:#FFC23C;
+    --mint:#34D399;
+    --muted:#9C96A8;
+    --line:rgba(255,255,255,0.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--paper);font-family:'Sarabun',sans-serif;}
+  body{padding-bottom:32px;}
+  h1,h2,h3,.display{font-family:'Kanit',sans-serif;letter-spacing:.2px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,var(--ink) 80%,rgba(19,17,26,0));
+    backdrop-filter:blur(6px);
+    padding:14px 16px 8px;
+  }
+  .brand{display:flex;align-items:center;justify-content:space-between;}
+  .brand .logo{display:flex;align-items:center;gap:8px;}
+  .logo-mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--flame),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    box-shadow:0 0 0 1px var(--line);
+  }
+  .logo-text{font-family:'Kanit',sans-serif;font-weight:800;font-size:18px;}
+  .logo-text span{color:var(--flame-2);}
+  .live-pill{
+    font-size:11px;font-weight:600;color:var(--mint);
+    display:flex;align-items:center;gap:5px;
+    border:1px solid rgba(52,211,153,.35);
+    background:rgba(52,211,153,.08);
+    padding:5px 9px;border-radius:99px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* ---------- Category tabs (sticky) ---------- */
+  .tabs-wrap{
+    position:sticky;top:54px;z-index:49;
+    background:var(--ink);
+    padding-top:12px;
+  }
+  .tabs{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    padding:8px 16px;border-radius:99px;
+    font-size:13.5px;font-weight:600;color:var(--muted);
+    background:var(--ink-2);border:1px solid var(--line);
+    white-space:nowrap;transition:.15s;
+  }
+  .tab.active{
+    color:var(--ink);
+    background:linear-gradient(135deg,var(--gold),var(--flame-2));
+    border-color:transparent;
+  }
+
+  /* ---------- Filter bar ---------- */
+  .filterbar{
+    display:flex;align-items:center;gap:8px;
+    padding:0 16px 12px;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .filterbar::-webkit-scrollbar{display:none;}
+  .filter-chip{
+    flex:0 0 auto;
+    font-size:12.5px;font-weight:600;color:var(--paper);
+    background:var(--ink-2);border:1px solid var(--line);
+    padding:7px 12px;border-radius:10px;
+    display:flex;align-items:center;gap:5px;
+  }
+  .filter-chip.on{border-color:var(--flame-2);color:var(--flame-2);background:rgba(255,77,61,.08);}
+  .filter-chip svg{width:13px;height:13px;}
+
+  /* ---------- Hero strip ---------- */
+  .hero{
+    margin:4px 16px 16px;
+    padding:16px 18px;border-radius:var(--radius);
+    background:radial-gradient(120% 140% at 0% 0%,#FF4D3D 0%,#7B1FA2 60%,#1C1924 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero h1{font-size:19px;margin:0 0 4px;font-weight:800;line-height:1.25;}
+  .hero p{margin:0;font-size:12.5px;color:rgba(255,255,255,.85);}
+  .hero .tag{
+    position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;
+    background:rgba(0,0,0,.25);padding:4px 9px;border-radius:99px;
+  }
+
+  /* ---------- Grid ---------- */
+  .section-title{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 16px;margin:18px 0 10px;
+  }
+  .section-title h2{font-size:15px;margin:0;font-weight:700;}
+  .section-title small{color:var(--muted);font-size:11.5px;}
+
+  .grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;
+  }
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr);}}
+
+  .card{
+    background:var(--ink-2);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .15s ease;
+  }
+  .card:active{transform:scale(.97);}
+  .thumb{
+    position:relative;aspect-ratio:1/1;background:#0F0D14;
+    overflow:hidden;
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .thumb img.loaded{opacity:1;}
+  .badge{
+    position:absolute;top:8px;left:8px;
+    font-size:10.5px;font-weight:700;
+    padding:4px 8px;border-radius:7px;
+    display:flex;align-items:center;gap:3px;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .badge.hot{background:var(--flame);color:#fff;}
+  .badge.new{background:var(--mint);color:#06291f;}
+  .badge.low{background:var(--gold);color:#3a2400;}
+  .discount{
+    position:absolute;bottom:8px;left:8px;
+    font-size:11px;font-weight:800;color:#fff;
+    background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px;
+  }
+  .fav{
+    position:absolute;top:8px;right:8px;
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+  }
+  .card-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .name{font-size:12.5px;line-height:1.35;font-weight:500;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px;}
+  .price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .price{font-family:'Kanit',sans-serif;font-weight:800;font-size:17px;color:var(--gold);}
+  .price-old{font-size:11px;color:var(--muted);text-decoration:line-through;}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--muted);}
+  .sold{display:flex;align-items:center;gap:3px;}
+  .cta{
+    margin-top:4px;
+    background:linear-gradient(135deg,var(--flame),var(--flame-2));
+    color:#fff;font-weight:700;font-size:13px;
+    padding:9px 0;border-radius:10px;text-align:center;
+    box-shadow:0 4px 14px rgba(255,77,61,.35);
+  }
+  .cta:active{transform:scale(.96);}
+
+  .empty{
+    grid-column:1/-1;text-align:center;color:var(--muted);
+    padding:40px 10px;font-size:13px;
+  }
+  .footer-note{
+    text-align:center;color:var(--muted);font-size:11px;
+    padding:28px 24px 8px;line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <div class="logo-mark">🔥</div>
+      <div class="logo-text">ดีล<span>พุ่ง</span></div>
+    </div>
+    <div class="live-pill"><span class="dot"></span>อัปเดตล่าสุด <span id="updatedAt">เมื่อสักครู่</span></div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="filterbar" id="filterbar"></div>
+</div>
+
+<div class="hero">
+  <span class="tag">วันนี้เท่านั้น</span>
+  <h1>รวมดีลที่กำลังมาแรงที่สุดตอนนี้</h1>
+  <p>คัดสินค้าลดจริง อัปเดตราคาอัตโนมัติทุก 6 ชม. — กดดูราคาได้เลย</p>
+</div>
+
+<div class="section-title">
+  <h2 id="sectionLabel">สินค้ามาแรง</h2>
+  <small id="resultCount"></small>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<p class="footer-note">
+  ลิงก์สินค้าบางส่วนเป็นลิงก์พันธมิตร (affiliate) — เราอาจได้รับค่าคอมมิชชั่นเมื่อคุณซื้อสินค้าผ่านลิงก์เหล่านี้ โดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับคุณ ราคาและสต็อกอาจมีการเปลี่ยนแปลง โปรดตรวจสอบราคาจริงที่หน้าร้านก่อนซื้อ
+</p>
+
+<script>
+/* ====================================================================
+   MOCK PRODUCT FEED
+   ในระบบจริง: แทนที่ก้อนนี้ด้วยการ fetch จาก /api/products
+   ซึ่งจะดึงข้อมูลจาก Affiliate API/Feed ของแต่ละแพลตฟอร์ม
+   (ดูตัวอย่าง endpoint stub ใน /api/products.js)
+   ==================================================================== */
+const CATEGORIES = [
+  {id:"all", label:"ทั้งหมด"},
+  {id:"gadget", label:"ไอที/แกดเจ็ต"},
+  {id:"beauty", label:"ความงาม"},
+  {id:"home", label:"ของใช้ในบ้าน"},
+  {id:"fashion", label:"แฟชั่น"},
+  {id:"mom", label:"แม่และเด็ก"},
+];
+
+const PRODUCTS = [
+  {id:1,name:"หูฟังบลูทูธไร้สาย กันน้ำ เบสหนัก รุ่นใหม่ล่าสุด",cat:"gadget",price:399,oldPrice:990,sold:2300,status:"hot",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",link:"https://example-affiliate.com/p/1",active:true},
+  {id:2,name:"เซรั่มวิตามินซี หน้าใส ลดจุดด่างดำ 30ml",cat:"beauty",price:259,oldPrice:590,sold:5400,status:"hot",img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500",link:"https://example-affiliate.com/p/2",active:true},
+  {id:3,name:"โคมไฟตั้งโต๊ะ LED ปรับแสงได้ 3 โทน ถนอมสายตา",cat:"home",price:189,oldPrice:350,sold:870,status:"new",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500",link:"https://example-affiliate.com/p/3",active:true},
+  {id:4,name:"กระเป๋าสะพายข้างผู้หญิง หนัง PU ทรงมินิมอล",cat:"fashion",price:329,oldPrice:690,sold:1200,status:"low",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",link:"https://example-affiliate.com/p/4",active:true},
+  {id:5,name:"เก้าอี้เป่าลมเด็ก โซฟาเด็กเล่น นุ่มปลอดภัย",cat:"mom",price:450,oldPrice:790,sold:340,status:"new",img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=500",link:"https://example-affiliate.com/p/5",active:true},
+  {id:6,name:"สมาร์ทวอทช์ วัดชีพจร แจ้งเตือนมือถือ กันน้ำ",cat:"gadget",price:599,oldPrice:1490,sold:3100,status:"hot",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",link:"https://example-affiliate.com/p/6",active:true},
+  {id:7,name:"แผ่นมาส์กหน้าคอลลาเจน กระชับผิว 10 แผ่น/กล่อง",cat:"beauty",price:99,oldPrice:220,sold:9800,status:"hot",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500",link:"https://example-affiliate.com/p/7",active:true},
+  {id:8,name:"ที่นอนเป่าลมพกพา หนานุ่ม พับเก็บง่าย",cat:"home",price:259,oldPrice:480,sold:610,status:"low",img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",link:"https://example-affiliate.com/p/8",active:true},
+  {id:9,name:"เสื้อยืดผ้าคอตตอน 100% ทรงโอเวอร์ไซส์ ใส่สบาย",cat:"fashion",price:159,oldPrice:299,sold:2700,status:"new",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",link:"https://example-affiliate.com/p/9",active:true},
+  {id:10,name:"ขวดนมเด็ก กันโคลิค พร้อมแปรงล้างขวด เซ็ต 3 ชิ้น",cat:"mom",price:219,oldPrice:399,sold:1500,status:"hot",img:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=500",link:"https://example-affiliate.com/p/10",active:true},
+  {id:11,name:"พาวเวอร์แบงค์ 20000mAh ชาร์จเร็ว พกพาง่าย",cat:"gadget",price:329,oldPrice:650,sold:4400,status:"hot",img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500",link:"https://example-affiliate.com/p/11",active:true},
+  {id:12,name:"ลิปสติกแมทท์ติดทนนาน เนื้อเบา ไม่แห้งปาก",cat:"beauty",price:139,oldPrice:259,sold:3300,status:"new",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500",link:"https://example-affiliate.com/p/12",active:true},
+];
+
+const STATUS_META = {
+  hot:{label:"มาแรง",icon:"🔥",cls:"hot"},
+  new:{label:"ใหม่",icon:"🆕",cls:"new"},
+  low:{label:"ใกล้หมด",icon:"⏰",cls:"low"},
+};
+
+let state = { cat:"all", sort:"popular" };
+
+function fmtBaht(n){ return n.toLocaleString("th-TH"); }
+function fmtSold(n){ return n>=1000 ? (n/1000).toFixed(1).replace(".0","")+"k" : n; }
+function discountPct(p,o){ return Math.round((1-p/o)*100); }
+
+/* ---------- Click tracking ----------
+   ในระบบจริง: ส่ง event นี้ไปยัง backend analytics (เช่น POST /api/track)
+   เพื่อบันทึก performance ของแต่ละสินค้า/ลิงก์
+*/
+function trackClick(product){
+  const log = JSON.parse(localStorage.getItem("click_log")||"[]");
+  log.push({ id:product.id, name:product.name, ts:Date.now() });
+  localStorage.setItem("click_log", JSON.stringify(log.slice(-200)));
+  // ตัวอย่างจริง:
+  // fetch('/api/track', {method:'POST', body: JSON.stringify({productId: product.id})});
+}
+
+function buildAffiliateUrl(product){
+  const url = new URL(product.link);
+  url.searchParams.set("utm_source","dealpung");
+  url.searchParams.set("utm_medium","tile_cta");
+  url.searchParams.set("utm_campaign","trending_grid");
+  url.searchParams.set("ref", product.id);
+  return url.toString();
+}
+
+function goToProduct(product){
+  trackClick(product);
+  window.open(buildAffiliateUrl(product), "_blank", "noopener");
+}
+
+/* ---------- Render: tabs ---------- */
+function renderTabs(){
+  const wrap = document.getElementById("tabs");
+  wrap.innerHTML = CATEGORIES.map(c =>
+    `<button class="tab ${c.id===state.cat?'active':''}" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+  wrap.querySelectorAll(".tab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ state.cat = btn.dataset.cat; renderTabs(); renderGrid(); });
+  });
+}
+
+/* ---------- Render: filter chips ---------- */
+const SORTS = [
+  {id:"popular", label:"ยอดนิยม", icon:"⭐"},
+  {id:"discount", label:"ลดแรงสุด", icon:"💸"},
+  {id:"price_asc", label:"ราคาต่ำ-สูง", icon:"⬆️"},
+  {id:"price_desc", label:"ราคาสูง-ต่ำ", icon:"⬇️"},
+];
+function renderFilters(){
+  const wrap = document.getElementById("filterbar");
+  wrap.innerHTML = SORTS.map(s =>
+    `<button class="filter-chip ${state.sort===s.id?'on':''}" data-sort="${s.id}">${s.icon} ${s.label}</button>`
+  ).join("");
+  wrap.querySelectorAll(".filter-chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ state.sort = btn.dataset.sort; renderFilters(); renderGrid(); });
+  });
+}
+
+/* ---------- Lazy load images ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const img = entry.target;
+      img.src = img.dataset.src;
+      img.onload = ()=> img.classList.add("loaded");
+      io.unobserve(img);
+    }
+  });
+},{rootMargin:"200px"});
+
+/* ---------- Render: grid ---------- */
+function renderGrid(){
+  const grid = document.getElementById("grid");
+  let list = PRODUCTS.filter(p => p.active && (state.cat==="all" || p.cat===state.cat));
+
+  if(state.sort==="popular") list.sort((a,b)=> b.sold - a.sold);
+  if(state.sort==="discount") list.sort((a,b)=> discountPct(b.price,b.oldPrice) - discountPct(a.price,a.oldPrice));
+  if(state.sort==="price_asc") list.sort((a,b)=> a.price - b.price);
+  if(state.sort==="price_desc") list.sort((a,b)=> b.price - a.price);
+
+  document.getElementById("resultCount").textContent = list.length + " รายการ";
+  document.getElementById("sectionLabel").textContent =
+    CATEGORIES.find(c=>c.id===state.cat)?.label === "ทั้งหมด" ? "สินค้ามาแรง" : CATEGORIES.find(c=>c.id===state.cat).label;
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty">ยังไม่มีสินค้าในหมวดนี้ตอนนี้ ลองดูหมวดอื่นดูนะ</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p=>{
+    const meta = STATUS_META[p.status];
+    const pct = discountPct(p.price, p.oldPrice);
+    return `
+    <article class="card" data-id="${p.id}">
+      <div class="thumb">
+        <span class="badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+        <img data-src="${p.img}" alt="${p.name}">
+        <span class="discount">-${pct}%</span>
+      </div>
+      <div class="card-body">
+        <div class="name">${p.name}</div>
+        <div class="price-row">
+          <span class="price">฿${fmtBaht(p.price)}</span>
+          <span class="price-old">฿${fmtBaht(p.oldPrice)}</span>
+        </div>
+        <div class="meta-row">
+          <span class="sold">🛒 ขายแล้ว ${fmtSold(p.sold)}</span>
+        </div>
+        <div class="cta">ดูราคา →</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  grid.querySelectorAll("img[data-src]").forEach(img=> io.observe(img));
+  grid.querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("click", ()=>{
+      const product = PRODUCTS.find(p=> p.id == card.dataset.id);
+      goToProduct(product);
+    });
+  });
+}
+
+/* ---------- Init ---------- */
+document.getElementById("updatedAt").textContent =
+  new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+renderTabs();
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
